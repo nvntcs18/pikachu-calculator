@@ -1,0 +1,199 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #FFE066 0%, #FFD700 50%, #FFC107 100%);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.calculator {
+  width: 320px;
+  background: #2D2D2D;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.3),
+    0 0 0 4px #FFD700,
+    0 0 30px rgba(255, 215, 0, 0.2);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.calculator-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 5px 15px;
+}
+
+.pikachu-icon {
+  width: 36px;
+  height: 36px;
+  animation: pikachu-idle 3s ease-in-out infinite;
+}
+
+.title {
+  color: #FFD700;
+  font-size: 1.3em;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.display-area {
+  background: #1A1A1A;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  padding: 10px 20px 15px;
+  border: 2px solid #333;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.expression {
+  color: #888;
+  font-size: 0.95em;
+  text-align: right;
+  min-height: 1.3em;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.display {
+  color: #FFFFFF;
+  font-size: 2.8em;
+  text-align: right;
+  word-break: break-all;
+  line-height: 1.1;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.btn {
+  height: 60px;
+  border: none;
+  border-radius: 14px;
+  font-size: 1.3em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  background: #404040;
+  color: #FFFFFF;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active, .btn.pressed {
+  transform: scale(0.92);
+}
+
+.btn.fn {
+  background: #555;
+  color: #FFD700;
+}
+
+.btn.op {
+  background: #FF6B6B;
+  color: white;
+}
+
+.btn.op:active, .btn.op.pressed {
+  background: #FF8A8A;
+}
+
+.btn.eq {
+  background: #FFD700;
+  color: #2D2D2D;
+}
+
+.btn.eq:active, .btn.eq.pressed {
+  background: #FFE44D;
+}
+
+.btn.wide {
+  grid-column: span 2;
+}
+
+.btn:hover {
+  filter: brightness(1.15);
+}
+
+/* Bounce animation for button press */
+@keyframes pika-bounce {
+  0% { transform: scale(1); }
+  30% { transform: scale(0.88); }
+  60% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.btn.animate {
+  animation: pika-bounce 0.25s ease;
+}
+
+/* Display flash on equals */
+@keyframes display-flash {
+  0% { border-color: #333; }
+  50% { border-color: #FFD700; box-shadow: 0 0 15px rgba(255, 215, 0, 0.4); }
+  100% { border-color: #333; }
+}
+
+.display-area.flash {
+  animation: display-flash 0.3s ease;
+}
+
+/* Error shake */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.display-area.error {
+  animation: shake 0.4s ease;
+}
+
+.display-area.error .display {
+  color: #FF6B6B;
+}
+
+/* Subtle idle animation on Pikachu icon */
+@keyframes pikachu-idle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+/* Mobile responsive */
+@media (max-width: 400px) {
+  .calculator {
+    width: 100%;
+    max-width: 320px;
+    border-radius: 20px;
+    padding: 15px;
+  }
+
+  .btn {
+    height: 55px;
+    font-size: 1.2em;
+    border-radius: 12px;
+  }
+
+  .buttons {
+    gap: 8px;
+  }
+}

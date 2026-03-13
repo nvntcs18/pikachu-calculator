@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pikachu Calculator</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="calculator">
+    <div class="calculator-header">
+      <img src="assets/pikachu-icon.svg" alt="Pikachu" class="pikachu-icon">
+      <span class="title">PikaCalc</span>
+    </div>
+    <div class="display-area">
+      <div class="expression" id="expression"></div>
+      <div class="display" id="display">0</div>
+    </div>
+    <div class="buttons">
+      <button class="btn fn" data-action="clear">AC</button>
+      <button class="btn fn" data-action="toggleSign">+/&#x2212;</button>
+      <button class="btn fn" data-action="percentage">%</button>
+      <button class="btn op" data-action="operator" data-value="&#xf7;">&#xf7;</button>
+
+      <button class="btn" data-action="digit" data-value="7">7</button>
+      <button class="btn" data-action="digit" data-value="8">8</button>
+      <button class="btn" data-action="digit" data-value="9">9</button>
+      <button class="btn op" data-action="operator" data-value="&#xd7;">&#xd7;</button>
+
+      <button class="btn" data-action="digit" data-value="4">4</button>
+      <button class="btn" data-action="digit" data-value="5">5</button>
+      <button class="btn" data-action="digit" data-value="6">6</button>
+      <button class="btn op" data-action="operator" data-value="-">&#x2212;</button>
+
+      <button class="btn" data-action="digit" data-value="1">1</button>
+      <button class="btn" data-action="digit" data-value="2">2</button>
+      <button class="btn" data-action="digit" data-value="3">3</button>
+      <button class="btn op" data-action="operator" data-value="+">+</button>
+
+      <button class="btn wide" data-action="digit" data-value="0">0</button>
+      <button class="btn" data-action="digit" data-value=".">.</button>
+      <button class="btn eq" data-action="equals">=</button>
+    </div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
